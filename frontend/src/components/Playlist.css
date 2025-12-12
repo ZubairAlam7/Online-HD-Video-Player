@@ -1,0 +1,316 @@
+/* ============================================
+   POTPLAYER-STYLE PLAYLIST DESIGN
+   ============================================ */
+
+.potplayer-playlist {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: #1e1e1e;
+    color: #a0a0a0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    border: 1px solid #333;
+    font-size: 12px;
+    transition: all 0.2s ease;
+    position: relative;
+    z-index: 100;
+}
+
+/* States */
+.potplayer-playlist.minimized {
+    height: 28px;
+    /* Header only */
+    overflow: hidden;
+    border-bottom: none;
+}
+
+.potplayer-playlist.maximized {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 350px;
+    /* Or wider */
+    height: 100vh;
+    border-left: 1px solid #444;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.5);
+    z-index: 9999;
+    /* Top overlay */
+}
+
+/* Window Header */
+.playlist-window-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #2d2d2d;
+    height: 28px;
+    padding: 0 4px;
+    border-bottom: 1px solid #000;
+    flex-shrink: 0;
+}
+
+.header-title {
+    padding-left: 8px;
+    color: #e0e0e0;
+    font-weight: 600;
+}
+
+.header-controls {
+    display: flex;
+    gap: 2px;
+}
+
+.win-btn {
+    background: transparent;
+    border: none;
+    color: #a0a0a0;
+    width: 24px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.win-btn:hover {
+    color: #fff;
+    background-color: #3e3e3e;
+}
+
+.win-btn.active {
+    background-color: #007acc;
+    color: white;
+}
+
+.win-btn.close:hover {
+    background-color: #c42b1c;
+    color: white;
+}
+
+/* Tabs */
+.playlist-tabs {
+    display: flex;
+    background-color: #252526;
+    border-bottom: 1px solid #000;
+    height: 26px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    /* Hide scrollbar */
+}
+
+.playlist-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.tab-btn {
+    background: #2d2d2d;
+    border: none;
+    border-right: 1px solid #1a1a1a;
+    color: #b0b0b0;
+    padding: 0 16px;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    position: relative;
+}
+
+.tab-btn.active {
+    background: #3e3e3e;
+    color: #e0e0e0;
+    border-top: 2px solid #007acc;
+}
+
+.tab-btn:hover:not(.active) {
+    background: #353535;
+    color: #ccc;
+}
+
+.tab-close {
+    margin-left: 6px;
+    font-size: 10px;
+    opacity: 0.6;
+    display: flex;
+    align-items: center;
+}
+
+.tab-close:hover {
+    opacity: 1;
+    color: #fff;
+    background-color: #c42b1c;
+    border-radius: 50%;
+}
+
+.add-tab {
+    padding: 0 10px;
+    min-width: 32px;
+}
+
+/* Content List */
+.playlist-content {
+    flex: 1;
+    overflow-y: auto;
+    background-color: #1e1e1e;
+    padding-top: 2px;
+}
+
+.playlist-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.playlist-content::-webkit-scrollbar-thumb {
+    background-color: #444;
+}
+
+.playlist-content::-webkit-scrollbar-track {
+    background-color: #1e1e1e;
+}
+
+.playlist-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2px 8px;
+    cursor: pointer;
+    height: 22px;
+    white-space: nowrap;
+    background: transparent;
+    width: 100%;
+    border: none;
+    text-align: left;
+}
+
+.playlist-item:hover {
+    background-color: #2a2d2e;
+}
+
+.playlist-item.playing {
+    background-color: #2a2d2e;
+    position: relative;
+}
+
+.playlist-item.playing::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #007acc;
+}
+
+.item-left {
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    flex: 1;
+}
+
+.item-index {
+    color: #808080;
+    margin-right: 6px;
+    min-width: 20px;
+    text-align: right;
+}
+
+.item-icon {
+    margin-right: 6px;
+    color: #e0e0e0;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+}
+
+.item-title {
+    color: #3399ff;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.playlist-item.playing .item-title {
+    font-weight: bold;
+    color: #fff;
+}
+
+.item-right {
+    padding-left: 10px;
+}
+
+.item-duration {
+    color: #3399ff;
+    font-size: 12px;
+}
+
+.playlist-item.playing .item-duration {
+    color: #fff;
+}
+
+/* Specific tweaks for file icon to look like screenshot */
+.item-icon svg {
+    fill: #e0e0e0;
+}
+
+/* Empty State / Local Files Styles */
+.playlist-empty-state {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #888;
+    gap: 10px;
+    padding: 20px;
+    text-align: center;
+}
+
+.browse-btn {
+    background: #3e3e3e;
+    border: 1px solid #555;
+    color: #e0e0e0;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.browse-btn:hover {
+    background: #4e4e4e;
+}
+
+.local-header {
+    padding: 4px 8px;
+    background: #252526;
+    border-bottom: 1px solid #333;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.folder-path {
+    font-size: 11px;
+    color: #888;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 150px;
+}
+
+.browse-btn-small {
+    background: transparent;
+    border: 1px solid #555;
+    color: #aaa;
+    padding: 2px 8px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.browse-btn-small:hover {
+    color: #fff;
+    border-color: #777;
+}
